@@ -15,4 +15,5 @@ app.use(express.urlencoded({extended:true}));
 
 app.use("/",authroutes);
 
+
 module.exports=app;
