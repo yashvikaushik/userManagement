@@ -3,8 +3,9 @@ const app=express();
 const router=express.Router();
 
 router.get("/",(req,res)=>{
-   
-    res.send("the health API is healthy");
+    res.render('index');
 });
+
+
 
 module.exports=router;
