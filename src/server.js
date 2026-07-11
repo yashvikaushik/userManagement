@@ -1,7 +1,6 @@
-import 
-const express=require("express");
-const app=express();
+const app=require("./app");
+const PORT=process.env.PORT || 3000
 
-app.listen(prompt,()=>{
-    console.log("the server is listening on port ");
+app.listen(PORT,()=>{
+    console.log(`The server is listening on port ${PORT}`);
 })
