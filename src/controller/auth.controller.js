@@ -16,7 +16,7 @@ function showlogin(req,res){
 
 function get_login_info(req,res){
     console.log("inside the controller to get login info");
-    const login=service.login_info_service(req.body.password);
+    const login=service.login_info_service(req.body.name,req.body.password,req.body.email);
     console.log(req.body.password);
     console.log(login);
 
