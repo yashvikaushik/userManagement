@@ -14,9 +14,10 @@ function showlogin(req,res){
     });
 }
 
-function get_login_info(req,res){
+async function get_login_info(req,res){
     console.log("inside the controller to get login info");
-    const login=service.login_info_service(req.body.name,req.body.password,req.body.email);
+    console.log(req.body);
+    const login=await service.login_info_service(req.body.name,req.body.password,req.body.email);
     console.log(req.body.password);
     console.log(login);
 
@@ -44,7 +45,7 @@ function signup(req,res){
 
     const signup_service=service.signup_service(name,email,password);
     if(signup_service){
-        res.send("successful signup");
+      res.redirect("/login");
     }
     else{
         res.render("signup",{
