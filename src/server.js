@@ -1,7 +1,17 @@
-import 
-const express=require("express");
-const app=express();
+const app=require("./app");
+const AppDataSource = require("./config/db");
 
-app.listen(prompt,()=>{
-    console.log("the server is listening on port ");
-})
+
+const PORT=process.env.PORT || 3000
+
+AppDataSource.initialize()
+    .then(() => {
+        console.log(" Database Connected");
+
+        app.listen(PORT, () => {
+            console.log(`Server listening on port ${PORT}`);
+        });
+    })
+    .catch((err) => {
+        console.error("Database connection failed:", err);
+    });
